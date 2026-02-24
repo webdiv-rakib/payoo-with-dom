@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payoo Home</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="shortcut icon" href="assets/Group.png" type="image/x-icon">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/8f6dc4d4e3.js" crossorigin="anonymous"></script>
+
+    <!-- daisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="font-outfit">
+    <header>
+    </header>
+    <main class="flex justify-center">
+        <div class="mockup-phone">
+            <div class="mockup-phone-camera"></div>
+            <div class="mockup-phone-display text-black px-2.5 pt-15 bg-white">
+                <!-- Stats bar -->
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <img class="w-[50px]" src="assets/Group.png" alt="">
+                        <div>
+                            <h1 class="font-bold">$<span id="current-balance">4500</span></h1>
+                            <p class="text-[#838383]">Available Balance</p>
+                        </div>
+                    </div>
+                    <div>
+                        <button id="log-out" class="btn btn-soft text-[#838383]">Log Out</button>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div>
+                    <!-- About Payoo Welcome Title -->
+                    <div>
+                        <h1 class="font-bold text-3xl">Welcome To Payooo!</h1>
+                        <p class="text-[#838383]">Enjoy easy and convenient financial services with us. Cashout charge
+                            is low</p>
+                    </div>
+
+                    <!-- User action section -->
+                    <div class="grid grid-cols-3 gap-2 mt-6">
+                        <!-- <button class="border-1 rounded-lg flex flex-col items-center py-4 shadow-xl border-[#838383]">
+                            <img src="assets/wallet1.png" alt="">
+                            <p>Add Money</p>
+                        </button> -->
+
+                        <!-- Add Money Button -->
+                        <button id="add-money" class="btn btn-xl flex flex-col items-center py-10">
+                            <img src="assets/wallet1.png" alt="">
+                            <p class="font-light text-sm">Add Money</p>
+                        </button>
+
+                        <!-- Cashout Button -->
+                        <button id="cash-out" class="btn btn-xl flex flex-col items-center py-10">
+                            <img src="assets/send1.png" alt="">
+                            <p class="font-light text-sm">Cashout</p>
+                        </button>
+
+                        <!-- Transfer Money Button -->
+                        <button id="transfer-money" class="btn btn-xl flex flex-col items-center py-10">
+                            <img src="assets/money1.png" alt="">
+                            <p class="font-light text-sm">Transfer Money</p>
+                        </button>
+
+                        <!-- Get Bonus Button -->
+                        <button id="get-bonus" class="btn btn-xl flex flex-col items-center py-10">
+                            <img src="assets/bonus1.png" alt="">
+                            <p class="font-light text-sm">Get Bonus</p>
+                        </button>
+
+                        <!-- Pay Bill Button -->
+                        <button id="pay-now" class="btn btn-xl flex flex-col items-center py-10">
+                            <img src="assets/purse1.png" alt="">
+                            <p class="font-light text-sm">Pay Bill</p>
+                        </button>
+
+                        <!-- Transaction -->
+                        <button id="transaction-history" class="btn btn-xl flex flex-col items-center py-10">
+                            <img src="assets/transaction1.png" alt="">
+                            <p class="font-light text-sm">Transactions</p>
+                        </button>
+                    </div>
+
+                    <!-- Add Money Section -->
+                    <section id="add-money-section" class="mt-5 transition-all duration-500 ease-in-out hidden">
+                        <form action="">
+                            <h1 class="font-bold text-xl">Add Money</h1>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Select Bank</legend>
+                                <select class="select" required>
+                                    <option disabled selected>Select Bank</option>
+                                    <option>DBBL Bank</option>
+                                    <option>Islamic Bank</option>
+                                    <option>EB Bank</option>
+                                </select>
+                            </fieldset>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Bank Account Number</legend>
+                                <input type="text" class="input focus:outline-none"
+                                    placeholder="Enter 11 digit account number" required />
+                            </fieldset>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Amount to Add</legend>
+                                <input id="add-money-input" type="text" class="input focus:outline-none"
+                                    placeholder="Add Amount to withdraw" required />
+                            </fieldset>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Pin Number</legend>
+                                <input id="pin-number-input" type="password" class="input focus:outline-none"
+                                    placeholder="Enter 4 digit pin number" required autocomplete="off" />
+                            </fieldset>
+                            <div class="mt-6 text-center">
+                                <button id="btn-add-money" class="btn btn-primary btn-block rounded-full w-1/2">Add
+                                    Money</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Cash Out section -->
+                    <section id="cashout-money-section" class="mt-5 transition-all duration-500 ease-in-out hidden">
+                        <form action="">
+                            <h1 class="font-bold text-xl">Cash Out</h1>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Agent Number</legend>
+                                <input type="text" class="input focus:outline-none" placeholder="Enter 11 digit number"
+                                    required />
+                            </fieldset>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Amount to Add</legend>
+                                <input id="cashout-amount" type="text" class="input focus:outline-none"
+                                    placeholder="Add Amount to withdraw" required />
+                            </fieldset>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Pin Number</legend>
+                                <input id="cashout-pin" type="password" class="input focus:outline-none"
+                                    placeholder="Enter 4 digit pin number" required />
+                            </fieldset>
+                            <div class="mt-6 text-center">
+                                <button id="btn-cashout-money"
+                                    class="btn btn-primary btn-block rounded-full w-1/2">Withdraw Money</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Transfer section -->
+                    <section id="transfer-section" class="mt-5 transition-all duration-500 ease-in-out hidden">
+                        <form action="">
+                            <h1 class="font-bold text-xl">Transfer Money</h1>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">User Account Number</legend>
+                                <input type="text" class="input focus:outline-none" placeholder="Enter 11 digit number"
+                                    required />
+                            </fieldset>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Amount</legend>
+                                <input id="send-amount" type="text" class="input focus:outline-none"
+                                    placeholder="Enter amount to transfer" required />
+                            </fieldset>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Pin Number</legend>
+                                <input id="send-pin" type="password" class="input focus:outline-none"
+                                    placeholder="Enter 4 digit pin number" required />
+                            </fieldset>
+                            <div class="mt-6 text-center">
+                                <button id="send-btn" class="btn btn-primary btn-block rounded-full w-1/2">Send
+                                    Now</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Bonus section -->
+                    <section id="get-bonus-section" class="mt-5 transition-all duration-500 ease-in-out hidden">
+                        <form action="">
+                            <h1 class="font-bold text-xl">Get Bonus</h1>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Enter Bonus Coupon</legend>
+                                <input type="text" class="input focus:outline-none" placeholder="Enter your coupon" />
+                            </fieldset>
+                            <div class="mt-6 text-center">
+                                <button id="get-bonus" class="btn btn-primary btn-block rounded-full w-1/2">Get
+                                    Bonus</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Pay now section -->
+                    <section id="pay-bill-section" class="mt-5 transition-all duration-500 ease-in-out hidden">
+                        <form action="">
+                            <h1 class="font-bold text-xl">Pay Bill</h1>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Select To Pay</legend>
+                                <select class="select" required>
+                                    <option disabled selected>Select Bank</option>
+                                    <option>DBBL Bank</option>
+                                    <option>Islamic Bank</option>
+                                    <option>EB Bank</option>
+                                </select>
+                            </fieldset>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Biller Account Number</legend>
+                                <input type="text" class="input focus:outline-none" placeholder="Enter account number"
+                                    required />
+                            </fieldset>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Amount to Pay</legend>
+                                <input id="pay-amount" type="text" class="input focus:outline-none"
+                                    placeholder="Add Amount to withdraw" required />
+                            </fieldset>
+                            <fieldset class="fieldset">
+                                <legend class="fieldset-legend font-semibold text-lg">Pin Number</legend>
+                                <input id="pay-pin" type="password" class="input focus:outline-none"
+                                    placeholder="Enter 4 digit pin number" required autocomplete="off" />
+                            </fieldset>
+                            <div class="mt-6 text-center">
+                                <button id="pay-now-btn" class="btn btn-primary btn-block rounded-full w-1/2">Pay
+                                    Now</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Transaction history section -->
+                    <section id="transaction-section" class="mt-5 transition-all duration-500 ease-in-out hidden">
+                        <form action="">
+                            <div class="flex justify-between items-center">
+                                <h1 class="font-bold text-xl">Transaction History</h1>
+                                <p>View All</p>
+                            </div>
+
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- main scripts -->
+    <script src="js/logout-practice.js"></script>
+    <script src="js/user-action-practice.js"></script>
+    <script src="js/toggle-section.js"></script>
+</body>
+
+</html>
